@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhruv Surprise 💖</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #ff004c, #ff2e86, #a100ff);
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Soft glow overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255,255,255,0.18), rgba(0,0,0,0));
+      top: 0;
+      left: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Page system */
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 25px 15px;
+      position: relative;
+      z-index: 5;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      font-size: 52px;
+      margin-bottom: 12px;
+      text-shadow: 0px 0px 18px rgba(255,255,255,0.6);
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      text-shadow: 0px 0px 15px rgba(255,255,255,0.5);
+    }
+
+    p {
+      font-size: 20px;
+      margin-bottom: 20px;
+      font-weight: 600;
+      text-shadow: 0px 0px 10px rgba(0,0,0,0.5);
+      max-width: 650px;
+    }
+
+    button {
+      padding: 14px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 8px;
+      font-weight: bold;
+      box-shadow: 0px 0px 18px rgba(0,0,0,0.4);
+    }
+
+    button:hover {
+      transform: scale(1.07);
+    }
+
+    #surpriseBtn {
+      background: white;
+      color: #ff004c;
+    }
+
+    #yesBtn {
+      background: #00ff99;
+      color: black;
+    }
+
+    #noBtn {
+      background: black;
+      color: white;
+      position: relative;
+    }
+
+    .btn-group {
+      margin-top: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .surprise-img {
+      width: 280px;
+      max-width: 90%;
+      height: auto;
+      border-radius: 22px;
+      margin: 18px 0;
+      border: 4px solid rgba(255,255,255,0.85);
+      box-shadow: 0px 0px 25px rgba(255,255,255,0.6);
+      animation: glowPic 2s infinite alternate;
+    }
+
+    @keyframes glowPic {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+
+    /* Quote box */
+    .love-quote {
+      width: 95%;
+      max-width: 650px;
+      margin-top: 10px;
+      padding: 18px 18px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: #fff;
+      text-shadow: 0px 0px 10px rgba(0,0,0,0.5);
+      box-shadow: 0px 0px 18px rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      min-height: 130px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #typedText {
+      white-space: pre-line;
+    }
+
+    /* Popup */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 15px;
+    }
+
+    .popup.activePopup {
+      display: flex;
+    }
+
+    .popup-box {
+      background: white;
+      color: #ff004c;
+      padding: 25px 20px;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+      animation: pop 0.5s ease-in-out;
+      box-shadow: 0px 0px 40px rgba(255,255,255,0.45);
+    }
+
+    .popup-box h2 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .popup-box p {
+      font-size: 18px;
+      color: black;
+      font-weight: bold;
+      margin-bottom: 18px;
+      text-shadow: none;
+    }
+
+    .popup-box button {
+      background: #ff004c;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 16px;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.6); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Hearts */
+    .heart {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      background: pink;
+      transform: rotate(45deg);
+      animation: float 5s linear infinite;
+      opacity: 0.9;
+      z-index: 1;
+      box-shadow: 0px 0px 15px rgba(255,255,255,0.5);
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: pink;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -9px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -9px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(-900px) rotate(45deg); opacity: 0; }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: sparkleMove 3s linear infinite;
+      z-index: 2;
+      box-shadow: 0px 0px 18px white;
+    }
+
+    @keyframes sparkleMove {
+      0% { transform: translateY(0px) scale(1); opacity: 1; }
+      100% { transform: translateY(-800px) scale(0.2); opacity: 0; }
+    }
+
+    /* Final page */
+    .final-box {
+      width: 95%;
+      max-width: 700px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 25px 18px;
+      border-radius: 30px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0px 0px 28px rgba(255,255,255,0.35);
+      animation: pop 0.7s ease-in-out;
+    }
+
+    .hug-kiss {
+      font-size: 80px;
+      margin-top: 20px;
+      animation: hugAnim 1.5s infinite alternate;
+    }
+
+    @keyframes hugAnim {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.15); }
+    }
+
+    .teddy {
+      font-size: 55px;
+      animation: wiggle 1.5s infinite;
+      margin: 8px;
+      display: inline-block;
+    }
+
+    @keyframes wiggle {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(10deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(-10deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* Countdown */
+    .countdown-box {
+      margin-top: 22px;
+      background: rgba(255,255,255,0.25);
+      padding: 16px;
+      border-radius: 25px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      box-shadow: 0px 0px 18px rgba(255,255,255,0.35);
+    }
+
+    .countdown-time {
+      font-size: 22px;
+      margin-top: 10px;
+      text-shadow: 0px 0px 18px rgba(0,0,0,0.4);
+      word-wrap: break-word;
+    }
+
+    /* Love letter */
+    .love-letter {
+      margin-top: 22px;
+      padding: 18px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 25px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.6;
+      text-shadow: 0px 0px 10px rgba(0,0,0,0.4);
+      box-shadow: 0px 0px 20px rgba(255,255,255,0.3);
+    }
+
+    .signature {
+      margin-top: 12px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffe6f2;
+    }
+
+    /* Mobile Fix */
+    @media (max-width: 480px) {
+      h1 { font-size: 42px; }
+      h2 { font-size: 26px; }
+      p { font-size: 18px; }
+      button { font-size: 16px; padding: 12px 22px; }
+      .hug-kiss { font-size: 70px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MUSIC -->
+  <audio id="bgMusic" loop>
+    <source src="ranjaya-ve.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PAGE 1 -->
+  <div class="page active" id="page1">
+    <h1>💖 DHRUV 💖</h1>
+    <p>There is a surprise for you my jaan 😘✨</p>
+    <button id="surpriseBtn">SURPRISE 🎁</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <h2>✨ Surprise for My Love ✨</h2>
+
+    <img src="surprise.jpg" class="surprise-img" alt="Surprise Image">
+
+    <div class="love-quote">
+      <div id="typedText"></div>
+    </div>
+
+    <div class="btn-group">
+      <button id="yesBtn">YES 😍</button>
+      <button id="noBtn">NO 🙄</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page" id="page3">
+    <div class="final-box">
+      <h2>My Dhruv Baby ❤️</h2>
+
+      <p style="font-size: 20px; margin-top: 15px;">
+        You are not just my Valentine... <br>
+        You are my forever 💍✨
+      </p>
+
+      <div class="hug-kiss">🫂💋</div>
+
+      <div style="margin-top: 15px;">
+        <span class="teddy">🧸</span>
+        <span class="teddy">💐</span>
+        <span class="teddy">🧸</span>
+      </div>
+
+      <div class="countdown-box">
+        💘 Valentine Countdown 💘
+        <div class="countdown-time" id="countdown">Loading...</div>
+      </div>
+
+      <div class="love-letter">
+        💌 My Love Letter for You 💌 <br><br>
+        Dhruv, you are my safest place, my happiness, my heartbeat. <br>
+        No matter where life takes us, I promise I will always choose you. <br>
+        I love you more than words can ever explain... <br>
+        Today, tomorrow, and forever. ❤️✨
+        <div class="signature">
+          — Yours forever, My Jaan 😘💍
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP -->
+  <div class="popup" id="popup">
+    <div class="popup-box">
+      <h2>💖 YOU ARE MINE DHRUV BABY 💖</h2>
+      <p>
+        I LOVE YOU ALWAYS AND FOREVER <br>
+        MY JAAN 😘💍
+      </p>
+      <button id="closePopup">OKAY BABY 💕</button>
+    </div>
+  </div>
+
+  <script>
+    const surpriseBtn = document.getElementById("surpriseBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const page3 = document.getElementById("page3");
+
+    const popup = document.getElementById("popup");
+    const closePopup = document.getElementById("closePopup");
+
+    const music = document.getElementById("bgMusic");
+    const typedText = document.getElementById("typedText");
+
+    let heartsStarted = false;
+    let sparklesStarted = false;
+    let typingStarted = false;
+
+    const loveMessage =
+`Just like the lyrics of Ranjha Ve, my heart only beats for you.
+You are my destiny and my greatest love. 💖
+
+Will you be my Valentine? 💘`;
+
+    function typeWriterEffect(text, element, speed = 40) {
+      let i = 0;
+      element.innerHTML = "";
+
+      function typing() {
+        if (i < text.length) {
+          element.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typing, speed);
+        }
+      }
+      typing();
+    }
+
+    surpriseBtn.addEventListener("click", () => {
+      page1.classList.remove("active");
+      page2.classList.add("active");
+
+      music.play().catch(err => console.log("Music blocked:", err));
+
+      if (!typingStarted) {
+        typingStarted = true;
+        typeWriterEffect(loveMessage, typedText, 35);
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      popup.classList.add("activePopup");
+
+      if (!heartsStarted) {
+        heartsStarted = true;
+        startHearts();
+      }
+
+      if (!sparklesStarted) {
+        sparklesStarted = true;
+        startSparkles();
+      }
+    });
+
+    closePopup.addEventListener("click", () => {
+      popup.classList.remove("activePopup");
+
+      page2.classList.remove("active");
+      page3.classList.add("active");
+
+      startCountdown();
+    });
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "-20px";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }, 140);
+    }
+
+    function startSparkles() {
+      setInterval(() => {
+        const sparkle = document.createElement("div");
+        sparkle.classList.add("sparkle");
+
+        sparkle.style.left = Math.random() * window.innerWidth + "px";
+        sparkle.style.bottom = "-10px";
+        sparkle.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => {
+          sparkle.remove();
+        }, 3000);
+      }, 120);
+    }
+
+    function startCountdown() {
+      const countdownElement = document.getElementById("countdown");
+
+      const now = new Date();
+      let year = now.getFullYear();
+
+      let valentine = new Date(`February 14, ${year} 00:00:00`).getTime();
+
+      if (now.getTime() > valentine) {
+        year = year + 1;
+        valentine = new Date(`February 14, ${year} 00:00:00`).getTime();
+      }
+
+      setInterval(() => {
+        const currentTime = new Date().getTime();
+        const diff = valentine - currentTime;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        countdownElement.innerHTML =
+          `${days} Days : ${hours} Hours : ${minutes} Min : ${seconds} Sec`;
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+
